@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mickey Home Tuitions - Magical Home Tutors for Kids!</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Comic+Neue:wght@400;700&display=swap"
+        rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+</head>
+
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo" onclick="navigateTo('landing')">
+                <div style="width:40px;height:40px;background:black;border-radius:50%;position:relative;">
+                    <div
+                        style="width:20px;height:20px;background:black;border-radius:50%;position:absolute;top:-10px;left:-5px;">
+                    </div>
+                    <div
+                        style="width:20px;height:20px;background:black;border-radius:50%;position:absolute;top:-10px;right:-5px;">
+                    </div>
+                </div>
+                <div style="display: flex; flex-direction: column; line-height: 1.2;">
+                    <span>Mickey Home Tuitions</span>
+                    <span style="font-size: 0.85rem; color: var(--primary-color);">Tricity Tuitions</span>
+                </div>
+            </a>
+            <div class="nav-links">
+                <a href="#" onclick="openDrawer(); closeMobileNav()">Classes</a>
+                <a href="#" onclick="navigateTo('about-us'); closeMobileNav()">About Us</a>
+                <a href="#" onclick="navigateTo('parent-search'); closeMobileNav()">Find a Tutor</a>
+                <a href="#" onclick="navigateTo('tutor-signup'); closeMobileNav()">Become a Tutor</a>
+            </div>
+            <button class="mobile-menu-btn" onclick="toggleMobileNav()" aria-label="Open navigation menu"><i class="ri-menu-3-line"></i></button>
+
+        </div>
+    </nav>
+
+    <!-- Main Content Area (Dynamic) -->
+    <main id="app-content">
+        <!-- Landing Page View -->
+        <section class="hero" id="hero-section">
+            <div class="hero-content">
+                <div class="badge-new">
+                    <span class="pulse"></span> Oh boy! 1-Hour Free Demo Classes!
+                </div>
+                <h1 class="hero-title">Unlock Your Child's Potential with <span class="highlight">Magical Home
+                        Tutors</span></h1>
+                <p class="hero-subtitle">Connect with fully verified, fun educators in your area. Review past student
+                    marks,
+                    and book a magical free trial class today!</p>
+
+                <div class="hero-actions">
+                    <button class="btn btn-primary btn-large" onclick="navigateTo('parent-search')">
+                        <i class="ri-search-line"></i> Find a Tutor
+                    </button>
+                    <button class="btn btn-secondary btn-large" onclick="navigateTo('tutor-signup')">
+                        <i class="ri-presentation-line"></i> Become a Tutor
+                    </button>
+                </div>
+
+                <div class="trust-indicators">
+                    <div class="trust-item">
+                        <i class="ri-shield-check-fill"></i>
+                        <span>100% Verified Tutors</span>
+                    </div>
+                    <div class="trust-item">
+                        <i class="ri-wallet-3-fill"></i>
+                        <span>You set the rate</span>
+                    </div>
+                    <div class="trust-item">
+                        <i class="ri-star-fill"></i>
+                        <span>Real Student Marks & Reviews</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-visual">
+                <div class="glass-card tutor-preview-card" style="text-align: center; padding: 40px;">
+                    <i class="ri-magic-line" style="font-size: 4rem; color: var(--primary-color);"></i>
+                    <h2 style="font-size: 1.8rem; margin: 16px 0;">Let the Magic Begin!</h2>
+                    <p style="color: var(--text-muted); margin-bottom: 24px;">Tell us what you need and we will match
+                        you with the best magical tutors in town.</p>
+                    <button class="btn btn-primary btn-full" onclick="navigateTo('parent-search')">Submit a
+                        Request</button>
+
+                    <div
+                        style="margin-top: 24px; font-size: 0.9rem; color: var(--text-muted); display: flex; align-items: center; justify-content: center; gap: 8px;">
+                        <i class="ri-star-smile-fill" style="color: var(--secondary-color); font-size: 1.2rem;"></i>
+                        Join our Happy Parents
+                    </div>
+                </div>
+
+                <!-- Decorative Elements -->
+                <div class="mickey-ears-bg">
+                    <div class="ear left"></div>
+                    <div class="ear right"></div>
+                    <div class="head"></div>
+                </div>
+                <div class="blob blob-1"></div>
+                <div class="blob blob-2"></div>
+            </div>
+        </section>
+
+        <!-- Other sections will be dynamically injected here via JS based on navigation -->
+    </main>
+
+    <!-- Side Drawer for Classes -->
+    <div class="drawer-overlay" id="drawer-overlay" onclick="closeDrawer()"></div>
+    <div class="side-drawer" id="classes-drawer">
+        <div class="drawer-header">
+            <h3>Magical Classes</h3>
+            <button class="close-btn" onclick="closeDrawer()"><i class="ri-close-line"></i></button>
+        </div>
+        <div class="drawer-content">
+            <div class="drawer-section">
+                <i class="ri-bear-smile-line drawer-icon"></i>
+                <div>
+                    <h4>Pre-School & Primary</h4>
+                    <p>Nursery to 5th Grade</p>
+                    <p class="class-budget">Budget: ₹250 - ₹400 / hr</p>
+                </div>
+            </div>
+            <div class="drawer-section">
+                <i class="ri-magic-line drawer-icon"></i>
+                <div>
+                    <h4>Middle School</h4>
+                    <p>6th to 8th Grade</p>
+                    <p class="class-budget">Budget: ₹300 - ₹500 / hr</p>
+                </div>
+            </div>
+            <div class="drawer-section">
+                <i class="ri-book-open-line drawer-icon"></i>
+                <div>
+                    <h4>High School</h4>
+                    <p>9th & 10th Grade</p>
+                    <p class="class-budget">Budget: ₹400 - ₹600 / hr</p>
+                </div>
+            </div>
+            <div class="drawer-section">
+                <i class="ri-graduation-cap-line drawer-icon"></i>
+                <div>
+                    <h4>Senior Secondary</h4>
+                    <p>11th & 12th Grade</p>
+                    <p class="class-budget">Budget: ₹500 - ₹800 / hr</p>
+                </div>
+            </div>
+
+            <div class="previous-works">
+                <h4>Previous Works</h4>
+                <div class="work-card">
+                    <p class="work-title">CBSE 10th Science Boost</p>
+                    <p>Helped 5 students raise their scores by up to 15 marks in one month.</p>
+                </div>
+                <div class="work-card">
+                    <p class="work-title">Math Mastery for 7th Grade</p>
+                    <p>Delivered personalized sessions for solid concept building and confidence.</p>
+                </div>
+                <div class="work-card">
+                    <p class="work-title">11th Physics Revision Plan</p>
+                    <p>Organized 12 revision classes with topic-wise progress checks and worksheets.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/7719469760" target="_blank" rel="noopener noreferrer" class="whatsapp-btn pulse-bubble" aria-label="Chat on WhatsApp">
+        <i class="ri-whatsapp-line"></i>
+    </a>
+
+    <!-- Footer / Credits -->
+    <footer class="site-footer" id="site-footer">
+        <div class="footer-container">
+            <div class="footer-panel">
+                <div class="footer-grid">
+                    <div class="footer-block footer-contact-block">
+                        <h4>Contact</h4>
+                    <p>Email: <a href="mailto:nav.design08@gmail.com">nav.design08@gmail.com</a></p>
+                    <p>Phone: <a href="tel:+917719469760">+91 7719469760</a></p>
+                    <p>Address: Gillco Valley, Sector-127, Mohali</p>
+                    <div class="footer-contact-actions">
+                        <a href="mailto:nav.design08@gmail.com" class="btn btn-outline">Email Us</a>
+                        <a href="tel:+917719469760" class="btn btn-primary">Call / WhatsApp</a>
+                    </div>
+                </div>
+                <div class="footer-block">
+                    <h4>Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="#" onclick="navigateTo('terms'); return false;">Terms of Service</a></li>
+                        <li><a href="#" onclick="navigateTo('privacy'); return false;">Privacy Policy</a></li>
+                        <li><a href="#" onclick="scrollToFooter(); return false;">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-block">
+                    <h4>Follow Us</h4>
+                    <div class="footer-social">
+                        <a href="https://www.instagram.com/mickeyhometuitions?igsh=cXYxZ2FsbGR0ZHYw" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="ri-instagram-line"></i> Instagram</a>
+                        <a href="https://www.facebook.com/mickeyhometuitions" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="ri-facebook-circle-line"></i> Facebook</a>
+                    </div>
+                </div>
+            </div>
+            </div>
+            <div class="footer-bottom">
+                <p class="footer-copy">© 2026 Mickey Home Tuitions. All rights reserved.</p>
+                <p class="footer-credit">Designed &amp; built by Mickey Home Tuitions.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+
+</html>

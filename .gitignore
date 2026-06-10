@@ -1,0 +1,25 @@
+# Node
+node_modules/
+server/node_modules/
+
+# Environment files
+.env
+server/.env
+
+# Local data
+server/data/
+
+# OS
+.DS_Store
+
+# Logs
+logs/
+*.log
+
+# Build artifacts
+dist/
+build/
+
+# Editor
+.vscode/
+.idea/
