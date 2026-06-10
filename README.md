@@ -32,15 +32,36 @@ If `SMTP_HOST` is not provided, email notifications are disabled.
 
 ## Run
 
-Start the server:
+Start the server locally:
 
 ```bash
 node server/server.js
 ```
 
+## Netlify Deployment
+
+This project is ready to deploy as a static site with Netlify Functions for form handling.
+
+1. Push the repo to GitHub.
+2. In Netlify, create a new site from GitHub and connect this repository.
+3. Set these environment variables in the Netlify dashboard under Site settings → Build & deploy → Environment:
+
+```
+SMTP_HOST=smtp.example.com
+SMTP_PORT=587
+SMTP_SECURE=false
+SMTP_USER=you@example.com
+SMTP_PASS=yourpassword
+FROM_EMAIL=you@example.com
+NOTIFY_EMAIL=nav.design08@gmail.com
+```
+
+4. Deploy the site. Netlify will build from the root and use `netlify/functions` for the form endpoints.
+
 ## Notes
-- The backend supports local JSON fallback for records when MongoDB is unavailable; email notifications will still be attempted if SMTP is configured.
-- After installation, set the SMTP environment variables to enable real email delivery. For quick testing you can use services like Mailtrap or Ethereal.
+- The backend folder is used for local Node/Express development only. Netlify uses `netlify/functions/requests.js` and `netlify/functions/tutors.js` to handle form submissions.
+- If `SMTP_HOST` is not configured, the form functions will fail to send email notifications.
+- For testing SMTP, services like Mailtrap or Ethereal are recommended.
  
 ## Prepare for GitHub
 
